@@ -86,8 +86,13 @@ defmodule Advent2025.Day2 do
       |> Integer.digits
       |> Enum.count
 
-    fakeIDs = for n <- 1..length, do: generate_ids(min, max, n)
+    fakeIDs =
+      for n <- 1..length do
+        generate_ids(min, max, n)
+      end
+      |> List.flatten
+      |> Enum.uniq
 
-    count_occurences(List.flatten(fakeIDs), ranges)
+    count_occurences(fakeIDs, ranges)
   end
 end
