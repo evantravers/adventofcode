@@ -11,16 +11,17 @@ defmodule Advent2025.Day2 do
 
   def setup do
     with {:ok, file} <- File.read("../input/02") do
-      ranges =
-        file
-        |> String.split(",", trim: true)
-        |> Enum.map(fn(str) ->
-          [min, max] = String.split(str, ~r/-|\n/, trim: true)
-          {String.to_integer(min), String.to_integer(max)}
-        end)
-
-      ranges
+      setup_string(file)
     end
+  end
+
+  def setup_string(str) do
+    str
+    |> String.split(",", trim: true)
+    |> Enum.map(fn(str) ->
+      [min, max] = String.split(str, ~r/-|\n/, trim: true)
+      {String.to_integer(min), String.to_integer(max)}
+    end)
   end
 
   def generate_ids(min, max, count \\ 1) do
@@ -69,6 +70,12 @@ defmodule Advent2025.Day2 do
     count_occurences(fakeIDs, ranges)
   end
 
+  @doc """
+  iex> "11-22,95-115,998-1012,1188511880-1188511890,222220-222224,1698522-1698528,446443-446449,38593856-38593862,565653-565659,824824821-824824827,2121212118-2121212124"
+  ...> |> setup_string
+  ...> |> p2
+  1227775554
+  """
   def p2(ranges) do
     {min, max} = min_max(ranges)
 
