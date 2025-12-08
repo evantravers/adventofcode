@@ -17,6 +17,13 @@ defmodule Advent2025.Day1 do
   def translate_instructions("L" <> count), do: {:L, String.to_integer(count)}
   def translate_instructions("R" <> count), do: {:R, String.to_integer(count)}
 
+  @doc """
+  iex> dir({:L , 2})
+  -2
+
+  iex> dir({:R , 2})
+  2
+  """
   def dir({:L, count}), do: -1 * count
   def dir({:R, count}), do: count
 
@@ -40,7 +47,7 @@ defmodule Advent2025.Day1 do
   0
   """
   def next_position(pointer, instruction) do
-    Integer.mod(pointer - dir(instruction), 100)
+    Integer.mod(pointer + dir(instruction), 100)
   end
 
   def calc_position(instruction, [pointer|_rest] = locs) do
