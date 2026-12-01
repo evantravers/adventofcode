@@ -7,6 +7,17 @@ defmodule Advent2026.Day1 do
     end
   end
 
+  def take_3(input, count) do
+    input
+    |> String.split("\n", trim: true)
+    |> Enum.map(&String.to_integer/1)
+    |> Enum.frequencies()
+    |> Enum.sort_by(&elem(&1, 1))
+    |> Enum.take(count)
+    |> Enum.map(&elem(&1, 0))
+    |> Enum.reduce(&Kernel.*/2)
+  end
+
   @doc """
   identify the three most common IDs in the list. For example:
 
@@ -40,23 +51,10 @@ defmodule Advent2026.Day1 do
   Analyze your list of IDs. What do you get if you multiply together the three IDs which appear most often?
   """
   def p1(input) do
-    input
-    |> String.split("\n", trim: true)
-    |> Enum.map(&String.to_integer/1)
-    |> Enum.frequencies()
-    |> Enum.sort_by(&elem(&1, 1))
-    |> Enum.take(-3)
-    |> Enum.map(&elem(&1, 0))
-    |> Enum.reduce(&Kernel.*/2)
+    take_3(input, -3)
   end
+
   def p2(input) do
-    input
-    |> String.split("\n", trim: true)
-    |> Enum.map(&String.to_integer/1)
-    |> Enum.frequencies()
-    |> Enum.sort_by(&elem(&1, 1))
-    |> Enum.take(3)
-    |> Enum.map(&elem(&1, 0))
-    |> Enum.reduce(&Kernel.*/2)
+    take_3(input, 3)
   end
 end
