@@ -49,7 +49,14 @@ defmodule Advent2026.Day1 do
     |> Enum.map(&elem(&1, 0))
     |> Enum.reduce(&Kernel.*/2)
   end
-  def p2(_input) do
-    nil
+  def p2(input) do
+    input
+    |> String.split("\n", trim: true)
+    |> Enum.map(&String.to_integer/1)
+    |> Enum.frequencies()
+    |> Enum.sort_by(&elem(&1, 1))
+    |> Enum.take(3)
+    |> Enum.map(&elem(&1, 0))
+    |> Enum.reduce(&Kernel.*/2)
   end
 end
