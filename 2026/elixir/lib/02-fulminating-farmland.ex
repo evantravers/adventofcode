@@ -73,7 +73,24 @@ defmodule Advent2026.Day2 do
   35
   """
   def p1(input), do: travel(input)
-  def p2(_i) do
-    nil
+
+  def munge_input(input) do
+    counts = Enum.frequencies(input)
+
+    List.duplicate(:r, Map.get(counts, :r, 0)) ++
+    List.duplicate(:v, Map.get(counts, :v, 0)) ++
+    List.duplicate(:b, Map.get(counts, :b, 0)) ++
+    List.duplicate(:g, Map.get(counts, :g, 0)) ++
+    List.duplicate(:y, Map.get(counts, :y, 0)) ++
+    List.duplicate(:o, Map.get(counts, :o, 0))
+  end
+
+  @doc """
+  working theory: red first, then as many v (farthest from r), then as many v... basically check for the ones behind you on the scale.
+  """
+  def p2(input) do
+    input
+    |> munge_input()
+    |> travel
   end
 end
