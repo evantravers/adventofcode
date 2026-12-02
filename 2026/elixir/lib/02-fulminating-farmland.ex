@@ -3,7 +3,18 @@ defmodule Advent2026.Day2 do
   https://adventofcode.com/2026/day/2
   """
 
-  @waypoints [:r, :o, :y, :g, :b, :v]
+  @waypoints %{ r: 0, o: 1, y: 2, g: 3, b: 4, v: 5 }
+
+  @doc """
+  iex> distance(:r, :o)
+  1
+  iex> distance(:r, :r)
+  6
+  """
+  def distance(current, next) when current == next, do: 6
+  def distance(current, next) do
+    abs(Map.get(@waypoints, current) - Map.get(@waypoints, next))
+  end
 
   def setup() do
     with {:ok, file} <- File.read("../input/02") do
