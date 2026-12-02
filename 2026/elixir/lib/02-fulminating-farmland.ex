@@ -3,17 +3,33 @@ defmodule Advent2026.Day2 do
   https://adventofcode.com/2026/day/2
   """
 
-  @waypoints %{ r: 1, o: 2, y: 3, g: 4, b: 5, v: 6 }
+  @waypoints [:r, :o, :y, :g, :b, :v]
 
   @doc """
   iex> distance(:r, :o)
   1
   iex> distance(:r, :r)
   6
+  iex> distance(:b, :r)
+  2
+  iex> distance(:o, :b)
+  3
+  iex> distance(:o, :o)
+  6
+  iex> distance(:y, :r)
+  4
   """
-  def distance(current, next) when current == next, do: 6
   def distance(current, next) do
-    abs(Map.get(@waypoints, current) - Map.get(@waypoints, next))
+    first = Enum.find_index(@waypoints, & &1 == current)
+    last = Enum.find_index(@waypoints, & &1 == next)
+
+    dist = last - first
+
+    if dist > 0 do
+      dist
+    else
+      6 + dist
+    end
   end
 
   def setup() do
