@@ -3,7 +3,7 @@ defmodule Advent2026.Day2 do
   https://adventofcode.com/2026/day/2
   """
 
-  @waypoints %{ r: 0, o: 1, y: 2, g: 3, b: 4, v: 5 }
+  @waypoints %{ r: 1, o: 2, y: 3, g: 4, b: 5, v: 6 }
 
   @doc """
   iex> distance(:r, :o)
@@ -24,9 +24,15 @@ defmodule Advent2026.Day2 do
     end
   end
 
+  def travel(input), do: travel(input, [:r], 0)
+  def travel([], _visited, sum), do: sum
+  def travel([next|instructions], [last|_l] = visited, sum) do
+    travel(instructions, [next|visited], sum + distance(next, last))
+  end
+
   @doc """
   iex> p1([ :o, :b, :b, :v, :b ])
-  15
+  16
 
   iex> p1([ :r, :o, :y, :g, :b, :v ])
   11
@@ -37,9 +43,7 @@ defmodule Advent2026.Day2 do
   iex> p1([ :v, :v, :v, :v, :v, :v ])
   35
   """
-  def p1(input) do
-    input
-  end
+  def p1(input), do: travel(input)
   def p2(_i) do
     nil
   end
