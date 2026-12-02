@@ -18,6 +18,18 @@ defmodule Advent2026.Day2 do
   6
   iex> distance(:y, :r)
   4
+
+  Let's test the tracing from the example
+  iex> distance(:r, :o)
+  1
+  iex> distance(:o, :b)
+  3
+  iex> distance(:b, :b)
+  6
+  iex> distance(:b, :v)
+  1
+  iex> distance(:v, :b)
+  5
   """
   def distance(current, next) do
     first = Enum.find_index(@waypoints, & &1 == current)
