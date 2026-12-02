@@ -3,7 +3,7 @@ defmodule Advent2026.Day2 do
   https://adventofcode.com/2026/day/2
   """
 
-  @waypoints [:r, :o, :y, :g, :b, :v]
+  @waypoints %{ r: 0, o: 1, y: 2, g: 3, b: 4, v: 5 }
 
   @doc """
   iex> distance(:r, :o)
@@ -32,8 +32,8 @@ defmodule Advent2026.Day2 do
   5
   """
   def distance(current, next) do
-    first = Enum.find_index(@waypoints, & &1 == current)
-    last = Enum.find_index(@waypoints, & &1 == next)
+    first = Map.get(@waypoints, current)
+    last = Map.get(@waypoints, next)
 
     dist = last - first
 
