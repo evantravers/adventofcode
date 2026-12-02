@@ -31,8 +31,8 @@ defmodule Advent2026.Day2 do
   iex> distance(:v, :b)
   5
   """
-  def distance(current, next) do
-    first = Map.get(@waypoints, current)
+  def distance(prev, next) do
+    first = Map.get(@waypoints, prev)
     last = Map.get(@waypoints, next)
 
     dist = last - first
@@ -47,15 +47,16 @@ defmodule Advent2026.Day2 do
   def setup() do
     with {:ok, file} <- File.read("../input/02") do
       file
-      |> String.split("", trim: true)
+      |> String.graphemes
       |> Enum.map(&String.to_atom/1)
+      |> Enum.reject(& &1 == :"\n")
     end
   end
 
   def travel(input), do: travel(input, [:r], 0)
   def travel([], _visited, sum), do: sum
   def travel([next|instructions], [last|_l] = visited, sum) do
-    travel(instructions, [next|visited], sum + distance(next, last))
+    travel(instructions, [next|visited], sum + distance(last, next))
   end
 
   @doc """
