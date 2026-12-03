@@ -7,21 +7,27 @@ defmodule Advent2026.Day3 do
 
   def setup do
     with {:ok, file} <- File.read("../input/03") do
-      file
-      |> String.split("\n", trim: true)
-      |> Enum.with_index
-      |> Enum.reduce(%{}, fn ({str, y}, map) ->
-        str
-        |> String.graphemes
-        |> Enum.with_index
-        |> Enum.reduce(map, fn
-          {"#", x}, map ->
-            Map.put(map, {x, y}, :"#")
-          _, _map ->
-            map
-        end)
-      end)
+      setup_from_string(file)
     end
+  end
+
+  def setup_from_string(str) do
+    str
+    |> String.split("\n", trim: true)
+    |> Enum.with_index
+    |> Enum.reduce(%{}, fn ({str, y}, map) ->
+      str
+      |> String.graphemes
+      |> Enum.with_index
+      |> Enum.reduce(map, fn
+        # {char, x}, map ->
+        #   Map.put(map, {x, y}, char)
+        {"#", x}, map ->
+          Map.put(map, {x, y}, :"#")
+        _, _map ->
+          map
+      end)
+    end)
   end
 
   @doc """
@@ -34,12 +40,23 @@ defmodule Advent2026.Day3 do
     Map.has_key?(map, {x+size, y+size})
   end
 
+  @doc """
+  iex> "#...#
+  ...>.....
+  ...>.....
+  ...>.....
+  ...>#...#"
+  ...> |> setup_from_string
+  ...> |> p1
+  1
+  """
   def p1(map) do
     todo = Enum.to_list(map)
 
     # TODO: It feels like we could make the search area smaller by for a given {x,y} only searching from x..@bound and y..@bound
+
     todo
-    |> Enum.reduce(0, fn (topleft, sum) ->
+    |> Enum.reduce(0, fn ({topleft, _char}, sum) ->
       squares =
         for size <- 1..@bounds do
           square?(map, topleft, size)
