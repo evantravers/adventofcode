@@ -1,0 +1,53 @@
+defmodule Advent2026.Day3 do
+  @moduledoc """
+  https://adventofcode.com/2026/day/3
+  """
+
+  @bounds 140
+
+  def setup do
+    with {:ok, file} <- File.read("../input/03") do
+      file
+      |> String.split("\n", trim: true)
+      |> Enum.with_index
+      |> Enum.reduce(%{}, fn ({str, y}, map) ->
+        str
+        |> String.graphemes
+        |> Enum.with_index
+        |> Enum.reduce(map, fn
+          {"#", x}, map ->
+            Map.put(map, {x, y}, :"#")
+          _, _map ->
+            map
+        end)
+      end)
+    end
+  end
+
+  @doc """
+  Starts from top left, asks if it's possible.
+  """
+  def square?(map, {x, y} = topleft, size) do
+    Map.has_key?(map, topleft) &&
+    Map.has_key?(map, {x+size, y}) &&
+    Map.has_key?(map, {x, y+size}) &&
+    Map.has_key?(map, {x+size, y+size})
+  end
+
+  def p1(map) do
+    todo = Enum.to_list(map)
+
+    # TODO: It feels like we could make the search area smaller by for a given {x,y} only searching from x..@bound and y..@bound
+    todo
+    |> Enum.reduce(0, fn (topleft, sum) ->
+      squares =
+        for size <- 1..@bounds do
+          square?(map, topleft, size)
+        end
+        |> Enum.count(& &1 == true) # TODO: Surely there's a more idiomatic way
+
+      sum + squares
+    end)
+  end
+  def p2(_i), do: nil
+end
