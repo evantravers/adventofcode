@@ -24,7 +24,7 @@ defmodule Advent2026.Day3 do
         #   Map.put(map, {x, y}, char)
         {"#", x}, map ->
           Map.put(map, {x, y}, :"#")
-        _, _map ->
+        _, map ->
           map
       end)
     end)
